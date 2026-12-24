@@ -36,17 +36,11 @@ jobs:
         script: |
           set -e
 
-          PROJECT_A=~/yacht-dice
-          PROJECT_B=~/yacht
+          COMPOSE_DIR=/home/ubuntu/dockervolume/yachtdice/yacht_dice
+          COMPOSE_FILE="$COMPOSE_DIR/docker-compose.yml"
 
-          if [ -f "$PROJECT_A/docker-compose.yml" ]; then
-            COMPOSE_FILE="$PROJECT_A/docker-compose.yml"
-            COMPOSE_DIR="$PROJECT_A"
-          elif [ -f "$PROJECT_B/docker-compose.yml" ]; then
-            COMPOSE_FILE="$PROJECT_B/docker-compose.yml"
-            COMPOSE_DIR="$PROJECT_B"
-          else
-            echo "docker-compose.yml을 찾을 수 없습니다. 1) $PROJECT_A, 2) $PROJECT_B 경로 확인." >&2
+          if [ ! -f "$COMPOSE_FILE" ]; then
+            echo "docker-compose.yml을 찾을 수 없습니다: $COMPOSE_FILE" >&2
             exit 1
           fi
 
