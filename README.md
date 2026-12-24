@@ -1,1 +1,1 @@
-https://yachtdice.netlify.app/
+접속 : https://yacht.wjdxogus04.cloud/
